@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  backend:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    # Optional: add FIREBASE_PROJECT_ID, AGORA_* for auth/voice
+  # postgres:
+  #   image: postgres:15-alpine
+  #   environment:
+  #     POSTGRES_USER: mafia
+  #     POSTGRES_PASSWORD: mafia
+  #     POSTGRES_DB: mafia
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  # volumes:
+  #   pgdata:

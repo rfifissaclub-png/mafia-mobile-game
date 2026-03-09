@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Game events contract",
+  "description": "Events échangés entre client et serveur (Socket.IO)",
+  "definitions": {
+    "phase_changed": {
+      "type": "object",
+      "required": ["phase", "endTime"],
+      "properties": {
+        "phase": { "type": "string", "enum": ["lobby", "countdown", "night", "day_discussion", "vote", "elimination", "game_over"] },
+        "endTime": { "type": "number", "description": "Unix timestamp ms" },
+        "data": { "type": "object" }
+      }
+    },
+    "role_assigned": {
+      "type": "object",
+      "required": ["roleId"],
+      "properties": {
+        "roleId": { "type": "string" },
+        "encrypted": { "type": "boolean", "default": true }
+      }
+    },
+    "night_action": {
+      "type": "object",
+      "required": ["actionType"],
+      "properties": {
+        "actionType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "payload": { "type": "object" }
+      }
+    },
+    "vote": {
+      "type": "object",
+      "properties": {
+        "targetId": { "type": ["string", "null"], "description": "null = abstention" }
+      }
+    },
+    "elimination": {
+      "type": "object",
+      "required": ["targetId", "roleRevealed"],
+      "properties": {
+        "targetId": { "type": "string" },
+        "roleRevealed": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    },
+    "game_over": {
+      "type": "object",
+      "required": ["winnerCamp"],
+      "properties": {
+        "winnerCamp": { "type": "string", "enum": ["village", "mafia", "joker"] },
+        "summary": { "type": "object" },
+        "rolesRevealed": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  }
+}
